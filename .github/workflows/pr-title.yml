@@ -18,7 +18,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_BODY: ${{ github.event.pull_request.body }}
           BRANCH: ${{ github.head_ref }}
         run: |
           if [[ ! "$BRANCH" =~ ^([A-Za-z]+)/#?([0-9]+)($|[^0-9]) ]]; then
@@ -34,10 +33,15 @@ jobs:
           fi
           ISSUE_TITLE=$(sed -E 's/^[[:space:]]*(ex\.[[:space:]]*)?(\[[^]]*\][[:space:]]*)?//' <<< "$ISSUE_TITLE")
 
-          PLACEHOLDER='#이슈넘버'
-          BODY="${PR_BODY//"$PLACEHOLDER"/"#$ISSUE"}"
-
           gh api --method PATCH "repos/$REPO/pulls/$PR_NUMBER" \
             -f title="[$TYPE/#$ISSUE] $ISSUE_TITLE" \
-            -f body="$BODY" \
             --silent
+
+          PLACEHOLDER='#이슈넘버'
+          BODY=$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq '.body // ""')
+
+          if [[ "$BODY" == *"$PLACEHOLDER"* ]]; then
+            gh api --method PATCH "repos/$REPO/pulls/$PR_NUMBER" \
+              -f body="${BODY//"$PLACEHOLDER"/"#$ISSUE"}" \
+              --silent
+          fi
