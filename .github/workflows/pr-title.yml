@@ -1,0 +1,43 @@
+name: PR Title
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions:
+  issues: read
+  pull-requests: write
+
+jobs:
+  set-title:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set PR title and issue number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^([A-Za-z]+)/#?([0-9]+)($|[^0-9]) ]]; then
+            echo "브랜치 이름에 이슈 번호가 없어 건너뜁니다: $BRANCH"
+            exit 0
+          fi
+          TYPE="${BASH_REMATCH[1]^^}"
+          ISSUE="${BASH_REMATCH[2]}"
+
+          if ! ISSUE_TITLE=$(gh api "repos/$REPO/issues/$ISSUE" --jq '.title'); then
+            echo "이슈 #$ISSUE 을(를) 찾지 못해 건너뜁니다."
+            exit 0
+          fi
+          ISSUE_TITLE=$(sed -E 's/^[[:space:]]*(ex\.[[:space:]]*)?(\[[^]]*\][[:space:]]*)?//' <<< "$ISSUE_TITLE")
+
+          PLACEHOLDER='#이슈넘버'
+          BODY="${PR_BODY//"$PLACEHOLDER"/"#$ISSUE"}"
+
+          gh api --method PATCH "repos/$REPO/pulls/$PR_NUMBER" \
+            -f title="[$TYPE/#$ISSUE] $ISSUE_TITLE" \
+            -f body="$BODY" \
+            --silent
