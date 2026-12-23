@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,6 +8,16 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.room)
     alias(libs.plugins.ktlint)
+}
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use(::load)
+}
+
+fun baseUrl(key: String): String {
+    val url = localProperties.getProperty(key).orEmpty().trim().trim('"')
+    return "\"${url.ifBlank { "https://example.com/" }}\""
 }
 
 android {
@@ -27,7 +39,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "BASE_URL", baseUrl("debug.base.url"))
+        }
         release {
+            buildConfigField("String", "BASE_URL", baseUrl("release.base.url"))
             optimization {
                 enable = false
             }
@@ -45,6 +61,19 @@ android {
 
 kotlin {
     jvmToolchain(libs.versions.jvmTarget.get().toInt())
+}
+
+ktlint {
+    android = true
+    debug = true
+    coloredOutput = true
+    verbose = true
+    outputToConsole = true
+
+    filter {
+        exclude { element -> element.file.invariantSeparatorsPath.contains("/test/") }
+        exclude { element -> element.file.invariantSeparatorsPath.contains("/androidTest/") }
+    }
 }
 
 room3 {
