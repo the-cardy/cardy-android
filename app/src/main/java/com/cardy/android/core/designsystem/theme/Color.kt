@@ -1,4 +1,4 @@
-package com.cardy.android.ui.theme
+package com.cardy.android.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 
