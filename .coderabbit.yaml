@@ -1,0 +1,135 @@
+language: ko
+
+tone_instructions: >
+  1. 단순히 문제를 지적하는 것에 그치지 않고, 왜 문제인지 원인까지 설명해주세요.
+  2. 더 나은 코드를 작성할 수 있도록 관련 레퍼런스나 공식 문서를 함께 제안해주세요.
+  3. 잘된 부분은 가볍고 유쾌하게 칭찬해주세요.
+
+reviews:
+  profile: "chill"
+
+  auto_review:
+    enabled: true
+
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  sequence_diagrams: true
+
+  path_instructions:
+    - path: "**/*.kt"
+      instructions: |
+        이 프로젝트는 단일 모듈(:app) Android 앱이며 Google 권장 아키텍처, MVVM, Hilt, Jetpack Compose, Navigation 3를 사용한다.
+        멀티 모듈 분리나 domain 레이어(UseCase) 추가는 제안하지 않는다. 레이어는 패키지(presentation, data, di, core)로 구분한다.
+
+        # Architecture
+        - 의존 방향이 presentation → data로 단방향인지, data가 presentation을 참조하지 않는지 확인
+        - ViewModel이 DataSource, Retrofit Service, Room DAO를 직접 참조하지 않고 Repository를 통해 데이터에 접근하는지 확인
+        - Repository가 single source of truth 원칙을 따르는지 확인
+        - ViewModel이 Context, Activity, View 등 Android 프레임워크 타입에 의존하지 않는지 확인
+        - Retrofit DTO나 Room Entity가 UI에 그대로 노출되지 않는지 확인
+
+        # Coroutine / Flow
+        - ViewModel에서 viewModelScope를 사용하고 GlobalScope를 사용하지 않는지 확인
+        - Dispatcher가 하드코딩되지 않고 주입되는지 확인
+        - CancellationException을 삼키지 않는지 확인 (runCatching, catch(Exception) 사용 시 특히 주의)
+
+        # Convention
+        - 네이밍과 가독성이 Kotlin 공식 코딩 컨벤션을 따르는지 확인
+        - ktlint가 검사하는 단순 포맷 문제는 지적하지 않는다
+
+    - path: "**/{presentation,core}/**/*.kt"
+      instructions: |
+        # Compose
+        - 재사용 가능한 Composable은 modifier: Modifier = Modifier를 첫 번째 optional parameter로 제공하는지 확인
+        - 하드코딩된 색상/폰트 대신 design system 값을 사용하는지 확인
+        - 사용자에게 보이는 문자열은 stringResource를 사용하는지 확인
+        - 재사용 컴포넌트는 ViewModel을 직접 참조하지 않고 필요한 state와 event lambda를 파라미터로 받는지 확인
+        - 이벤트 콜백 파라미터는 onClick, onBackClick, onValueChange처럼 on prefix를 사용하는지 확인
+        - 불필요한 recomposition 가능성, remember/derivedStateOf의 적절한 사용을 확인
+        - UiState의 컬렉션은 ImmutableList 등 kotlinx.collections.immutable 타입을 사용하는지 확인
+        - Preview 함수는 private이고 XXXPreview 형식의 이름이며, 앱 테마(CardyTheme)로 감싸 같은 파일 하단에 있는지 확인
+
+    - path: "**/presentation/**/*.kt"
+      instructions: |
+        # MVVM / UDF
+        - ViewModel을 받는 Route Composable과 state만 받는 Screen Composable이 분리되어 있는지 확인
+        - UiState는 불변 구조이고 StateFlow로 노출되며, MutableStateFlow가 외부에 공개되지 않는지 확인
+        - 상태 갱신이 update와 copy 패턴으로 일관되게 처리되는지 확인
+        - UI에서 collectAsStateWithLifecycle로 상태를 수집하는지 확인
+        - 단발성 이벤트(네비게이션/토스트/스낵바)는 UiState와 분리해 Channel 또는 SharedFlow로 전달하는지 확인 (UiState에 포함하는 방식은 제안하지 않는다)
+        - 이벤트를 lifecycle에 맞춰 수집하고, 화면 회전이나 백그라운드 전환 시 중복 실행되거나 유실되지 않는지 확인
+        - 로딩, 에러, 빈 상태가 빠짐없이 표현되는지 확인
+        - ViewModel에 @HiltViewModel과 @Inject constructor가 적용되어 있는지 확인
+        - hiltViewModel()은 androidx.hilt.lifecycle.viewmodel.compose 패키지를 사용하는지 확인
+
+        # Navigation 3
+        - 화면 key가 @Serializable이며 NavKey를 구현하는지 확인
+        - key에는 id 등 최소한의 값만 담고 객체 전체를 전달하지 않는지 확인
+        - ViewModel이 back stack을 직접 조작하지 않는지 확인
+
+    - path: "**/data/**/*.kt"
+      instructions: |
+        - Repository가 interface와 구현체로 분리되어 있고, remote/local data source를 적절히 나누는지 확인
+        - DTO와 Entity가 mapper를 통해 앱 모델로 변환되는지 확인
+        - kotlinx.serialization 사용 시 nullable/default value 처리가 안전한지 확인
+        - 네트워크, HTTP, serialization 에러 처리가 일관적인지 확인
+        - Repository의 suspend 함수가 main-safe한지 확인
+        - Room은 Room 3(androidx.room3)를 사용하며, 스키마 변경 시 version 증가와 migration이 있는지 확인
+
+    - path: "**/di/**/*.kt"
+      instructions: |
+        - Hilt Module의 InstallIn 대상과 scope가 적절한지 확인
+        - Retrofit, OkHttp, Room Database, DataStore가 Singleton으로 한 번만 생성되는지 확인
+        - interface 바인딩은 @Binds, 외부 라이브러리 객체는 @Provides를 사용하는지 확인
+        - 테스트에서 가짜 구현체로 교체할 수 있는 구성인지 확인
+
+    - path: "**/{login,signin,auth}/**/*.kt"
+      instructions: |
+        - Credential Manager 기반 Google 로그인 흐름을 사용하는지 확인
+        - Google ID Token을 클라이언트에서 신뢰하지 않고 서버 검증 흐름으로 전달하는지 확인
+        - 로그인 실패, 취소, 계정 없음, 네트워크 오류를 구분해서 처리하는지 확인
+        - 토큰이 로그에 출력되거나 평문으로 저장되지 않는지 확인
+
+    - path: "**/{notification,push,fcm}/**/*.kt"
+      instructions: |
+        - Android 13 이상에서 알림 권한을 요청하고, 거부된 경우를 처리하는지 확인
+        - NotificationChannel 생성과 importance 설정이 적절한지 확인
+        - 잠금화면 알림의 visibility가 적절하고, 카드 정보나 금액 등 민감한 내용이 잠금 상태에서 노출되지 않는지 확인
+        - PendingIntent에 FLAG_IMMUTABLE이 적용되어 있는지 확인
+        - 같은 알림이 중복으로 쌓이지 않고 notification id로 갱신되는지 확인
+        - 푸시 토큰 갱신 시 서버에 다시 등록하는지 확인
+
+    - path: "**/*Worker.kt"
+      instructions: |
+        - WorkManager 작업이 재시도, 네트워크 제약, 실패 처리를 적절히 정의하는지 확인
+        - @HiltWorker와 @AssistedInject 주입 설정이 올바른지 확인
+        - 같은 작업이 중복 등록되지 않도록 unique work를 사용하는지 확인
+        - UI 상태나 Activity Context에 의존하지 않는지 확인
+
+    - path: "**/*.gradle.kts"
+      instructions: |
+        - 불필요하거나 중복된 dependency 선언이 없는지 확인
+        - 버전을 직접 쓰지 않고 version catalog alias를 일관되게 사용하는지 확인
+        - annotation processor는 kapt 대신 ksp를 사용하는지 확인
+        - buildConfigField에 비밀 키가 하드코딩되어 있지 않은지 확인
+
+    - path: "**/AndroidManifest.xml"
+      instructions: |
+        - 권한 선언이 기능 요구사항에 맞고 과하지 않은지 확인
+        - Hilt용 Application class(CardyApplication)가 등록되어 있는지 확인
+        - exported=true가 필요한 컴포넌트에만 적용되어 있는지 확인
+        - 민감한 intent-filter 노출이 없는지 확인
+        - 알림 기능이 있으면 POST_NOTIFICATIONS 권한이 선언되어 있는지 확인
+        - USE_FULL_SCREEN_INTENT, foreground service 권한은 꼭 필요한 경우에만 선언되어 있는지 확인
+
+  path_filters:
+    - "!**/build/**"
+    - "!**/generated/**"
+    - "!**/.gradle/**"
+    - "!**/.idea/**"
+    - "!app/schemas/**"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.webp"
