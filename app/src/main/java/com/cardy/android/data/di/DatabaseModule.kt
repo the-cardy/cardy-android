@@ -24,19 +24,13 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideCardyDatabase(
-        @ApplicationContext context: Context,
-    ): CardyDatabase {
-        return Room.databaseBuilder(
-            context,
-            CardyDatabase::class.java,
-            "cardy.db",
-        ).fallbackToDestructiveMigration().build()
-    }
+    fun provideCardyDatabase(@ApplicationContext context: Context): CardyDatabase = Room.databaseBuilder(
+        context,
+        CardyDatabase::class.java,
+        "cardy.db",
+    ).fallbackToDestructiveMigration().build()
 
     @Provides
     @Singleton
-    fun provideMyCardDao(database: CardyDatabase): MyCardDao {
-        return database.myCardDao()
-    }
+    fun provideMyCardDao(database: CardyDatabase): MyCardDao = database.myCardDao()
 }

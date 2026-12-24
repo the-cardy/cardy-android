@@ -3,8 +3,8 @@ package com.cardy.android.data.local.datasourceimpl
 import android.content.Context
 import com.cardy.android.data.local.dao.MyCardDao
 import com.cardy.android.data.local.datasource.CardLocalDataSource
-import com.cardy.android.data.local.entity.MyCardEntity
 import com.cardy.android.data.local.dto.response.CardsDto
+import com.cardy.android.data.local.entity.MyCardEntity
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -22,19 +22,14 @@ class CardLocalDataSourceImpl @Inject constructor(
         return json.decodeFromString(CardsDto.serializer(), jsonString)
     }
 
-    override fun observeMyCardIds(): Flow<List<String>> {
-        return myCardDao.observeMyCards().map { entities ->
-            entities.map { it.cardId }
-        }
+    override fun observeMyCardIds(): Flow<List<String>> = myCardDao.observeMyCards().map { entities ->
+        entities.map { it.cardId }
     }
 
-    override suspend fun getMyCardIds(): List<String> {
-        return myCardDao.getMyCards().map { it.cardId }
-    }
+    override suspend fun getMyCardIds(): List<String> = myCardDao.getMyCards().map { it.cardId }
 
-    override suspend fun addMyCardId(cardId: String): Boolean {
-        return myCardDao.insertMyCard(MyCardEntity(cardId = cardId)) != -1L
-    }
+    override suspend fun addMyCardId(cardId: String): Boolean =
+        myCardDao.insertMyCard(MyCardEntity(cardId = cardId)) != -1L
 
     override suspend fun deleteMyCardId(cardId: String) {
         myCardDao.deleteMyCard(cardId)

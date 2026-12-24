@@ -13,7 +13,5 @@ import javax.inject.Singleton
 abstract class DataSourceModule {
     @Binds
     @Singleton
-    abstract fun bindCardLocalDataSource(
-        cardLocalDataSourceImpl: CardLocalDataSourceImpl,
-    ): CardLocalDataSource
+    abstract fun bindCardLocalDataSource(cardLocalDataSourceImpl: CardLocalDataSourceImpl): CardLocalDataSource
 }

@@ -14,7 +14,5 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindCardRepository(
-        cardRepositoryImpl: CardRepositoryImpl,
-    ): CardRepository
+    abstract fun bindCardRepository(cardRepositoryImpl: CardRepositoryImpl): CardRepository
 }
