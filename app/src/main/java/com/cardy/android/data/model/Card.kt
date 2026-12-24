@@ -1,6 +1,6 @@
 package com.cardy.android.data.model
 
-import com.cardy.android.data.local.dto.CardDto
+import com.cardy.android.data.local.dto.response.CardDto
 
 data class Card(
     val id: String,

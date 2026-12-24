@@ -1,6 +1,6 @@
 package com.cardy.android.data.local.datasource
 
-import com.cardy.android.data.local.dto.CardsDto
+import com.cardy.android.data.local.dto.response.CardsDto
 import kotlinx.coroutines.flow.Flow
 
 interface CardLocalDataSource {

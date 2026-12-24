@@ -4,7 +4,7 @@ import android.content.Context
 import com.cardy.android.data.local.dao.MyCardDao
 import com.cardy.android.data.local.datasource.CardLocalDataSource
 import com.cardy.android.data.local.entity.MyCardEntity
-import com.cardy.android.data.local.dto.CardsDto
+import com.cardy.android.data.local.dto.response.CardsDto
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

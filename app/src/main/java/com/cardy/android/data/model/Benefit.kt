@@ -1,6 +1,6 @@
 package com.cardy.android.data.model
 
-import com.cardy.android.data.local.dto.BenefitDto
+import com.cardy.android.data.local.dto.response.BenefitDto
 
 data class Benefit(
     val title: String,

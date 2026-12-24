@@ -1,4 +1,4 @@
-package com.cardy.android.data.local.dto
+package com.cardy.android.data.local.dto.response
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
