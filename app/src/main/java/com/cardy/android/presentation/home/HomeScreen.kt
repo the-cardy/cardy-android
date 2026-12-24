@@ -9,59 +9,54 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cardy.android.core.designsystem.theme.CardyTheme
-import com.cardy.android.presentation.home.component.HomeColors
+import com.cardy.android.core.designsystem.theme.Gray550
+import com.cardy.android.core.designsystem.theme.White
+import com.cardy.android.core.designsystem.theme.remainingBottomPadding
+import com.cardy.android.core.designsystem.theme.remainingTopPadding
 import com.cardy.android.presentation.home.component.HomeHeader
 import com.cardy.android.presentation.home.component.HomeLegalLinks
 import com.cardy.android.presentation.home.component.MyCardListItem
-import com.cardy.android.presentation.preview.previewCards
+import com.cardy.android.presentation.home.model.dummyHomeCards
 
 @Composable
 fun HomeScreen(
-    uiState: HomeUiState,
     onAddClick: () -> Unit,
     onCardClick: (String) -> Unit,
-    onRetryClick: () -> Unit,
+    onNoCards: () -> Unit,
+    onPrivacyClick: () -> Unit,
+    onTermsClick: () -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = hiltViewModel(),
 ) {
-    var legalTitle by rememberSaveable { mutableStateOf<String?>(null) }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(uiState.isLoading, uiState.isError, uiState.cards.isEmpty()) {
+        if (!uiState.isLoading && !uiState.isError && uiState.cards.isEmpty()) onNoCards()
+    }
 
     HomeContent(
         uiState = uiState,
         onAddClick = onAddClick,
         onCardClick = onCardClick,
-        onRetryClick = onRetryClick,
-        onPrivacyClick = { legalTitle = "개인정보처리방침" },
-        onTermsClick = { legalTitle = "이용약관" },
+        onRetryClick = viewModel::observeCards,
+        onPrivacyClick = onPrivacyClick,
+        onTermsClick = onTermsClick,
         modifier = modifier,
     )
-
-    legalTitle?.let { title ->
-        AlertDialog(
-            onDismissRequest = { legalTitle = null },
-            title = { Text(text = title) },
-            text = { Text(text = "문서를 준비하고 있어요.") },
-            confirmButton = {
-                TextButton(onClick = { legalTitle = null }) { Text(text = "확인") }
-            },
-        )
-    }
 }
-
 
 @Composable
 private fun HomeContent(
@@ -76,8 +71,13 @@ private fun HomeContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(HomeColors.Background)
-            .padding(start = 20.dp, top = 64.dp, end = 20.dp, bottom = 40.dp),
+            .background(White)
+            .padding(
+                start = 20.dp,
+                top = remainingTopPadding(64.dp),
+                end = 20.dp,
+                bottom = remainingBottomPadding(40.dp),
+            ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         HomeHeader(cardCount = uiState.cards.size, onAddClick = onAddClick)
@@ -99,7 +99,7 @@ private fun HomeContent(
                 uiState.cards.isEmpty() -> Text(
                     text = "아직 등록한 카드가 없어요",
                     modifier = Modifier.align(Alignment.Center),
-                    color = HomeColors.SecondaryText,
+                    color = Gray550,
                 )
 
                 else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -113,15 +113,11 @@ private fun HomeContent(
     }
 }
 
-@Preview(name = "내 카드 목록", showBackground = true, widthDp = 375, heightDp = 810)
 @Composable
-private fun HomeContentPreview() {
-    CardyTheme(dynamicColor = false, darkTheme = false) {
+private fun HomePreview(uiState: HomeUiState) {
+    CardyTheme {
         HomeContent(
-            uiState = HomeUiState(
-                cards = previewCards,
-                isLoading = false,
-            ),
+            uiState = uiState,
             onAddClick = {},
             onCardClick = {},
             onRetryClick = {},
@@ -131,42 +127,8 @@ private fun HomeContentPreview() {
     }
 }
 
-
-@Preview(name = "홈 · 카드 없음", showBackground = true, widthDp = 375, heightDp = 810)
+@Preview(name = "내 카드 목록", showBackground = true, widthDp = 360, heightDp = 780)
 @Composable
-private fun HomeEmptyPreview() {
-    CardyTheme(dynamicColor = false, darkTheme = false) {
-        HomeScreen(
-            uiState = HomeUiState(isLoading = false),
-            onAddClick = {},
-            onCardClick = {},
-            onRetryClick = {},
-        )
-    }
-}
-
-@Preview(name = "홈 · 불러오는 중", showBackground = true, widthDp = 375, heightDp = 810)
-@Composable
-private fun HomeLoadingPreview() {
-    CardyTheme(dynamicColor = false, darkTheme = false) {
-        HomeScreen(
-            uiState = HomeUiState(),
-            onAddClick = {},
-            onCardClick = {},
-            onRetryClick = {},
-        )
-    }
-}
-
-@Preview(name = "홈 · 불러오기 실패", showBackground = true, widthDp = 375, heightDp = 810)
-@Composable
-private fun HomeErrorPreview() {
-    CardyTheme(dynamicColor = false, darkTheme = false) {
-        HomeScreen(
-            uiState = HomeUiState(isLoading = false, isError = true),
-            onAddClick = {},
-            onCardClick = {},
-            onRetryClick = {},
-        )
-    }
+private fun HomeCardsPreview() {
+    HomePreview(uiState = HomeUiState(cards = dummyHomeCards, isLoading = false))
 }

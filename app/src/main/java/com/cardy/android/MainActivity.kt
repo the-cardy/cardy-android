@@ -5,9 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -29,7 +31,11 @@ class MainActivity : ComponentActivity() {
             val startKey by viewModel.startKey.collectAsStateWithLifecycle()
 
             CardyTheme {
-                Scaffold(modifier = Modifier.fillMaxSize(), containerColor = White) { innerPadding ->
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    containerColor = White,
+                    contentWindowInsets = WindowInsets.safeDrawing,
+                ) { innerPadding ->
                     startKey?.let {
                         CardyNavDisplay(
                             startKey = it,

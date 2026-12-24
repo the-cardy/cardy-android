@@ -53,6 +53,8 @@ import com.cardy.android.core.designsystem.theme.Gray600
 import com.cardy.android.core.designsystem.theme.Gray800
 import com.cardy.android.core.designsystem.theme.Gray900
 import com.cardy.android.core.designsystem.theme.White
+import com.cardy.android.core.designsystem.theme.remainingBottomPadding
+import com.cardy.android.core.designsystem.theme.remainingTopPadding
 import com.cardy.android.presentation.cardadd.component.CardAddItem
 import com.cardy.android.presentation.cardadd.component.CardAddSearchField
 import com.cardy.android.presentation.cardadd.model.CardAddUiModel
@@ -146,7 +148,7 @@ private fun CardAddContent(
             .imePadding()
             .padding(horizontal = 20.dp),
     ) {
-        Spacer(modifier = Modifier.height(64.dp))
+        Spacer(modifier = Modifier.height(remainingTopPadding(64.dp)))
 
         if (showBack) {
             Icon(
@@ -255,7 +257,7 @@ private fun CardAddContent(
                 )
             }
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(remainingBottomPadding(40.dp)))
         }
     }
 }

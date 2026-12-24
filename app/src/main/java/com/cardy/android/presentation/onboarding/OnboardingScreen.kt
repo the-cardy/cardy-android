@@ -38,6 +38,8 @@ import com.cardy.android.core.designsystem.theme.Gray700
 import com.cardy.android.core.designsystem.theme.Gray800
 import com.cardy.android.core.designsystem.theme.Gray900
 import com.cardy.android.core.designsystem.theme.White
+import com.cardy.android.core.designsystem.theme.remainingBottomPadding
+import com.cardy.android.core.designsystem.theme.remainingTopPadding
 
 @Composable
 fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -51,7 +53,7 @@ fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifie
                 .weight(1f)
                 .verticalScroll(rememberScrollState()),
         ) {
-            Spacer(modifier = Modifier.height(72.dp))
+            Spacer(modifier = Modifier.height(remainingTopPadding(72.dp)))
 
             Text(
                 text = "내 카드 혜택 모아보기",
@@ -139,7 +141,7 @@ fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifie
             )
         }
 
-        Spacer(modifier = Modifier.height(40.dp))
+        Spacer(modifier = Modifier.height(remainingBottomPadding(40.dp)))
     }
 }
 

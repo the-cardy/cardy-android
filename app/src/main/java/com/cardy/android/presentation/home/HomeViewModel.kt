@@ -2,18 +2,23 @@ package com.cardy.android.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.cardy.android.data.model.Card
 import com.cardy.android.data.repository.CardRepository
+import com.cardy.android.presentation.home.model.HomeCardUiModel
+import com.cardy.android.presentation.home.model.toHomeUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 data class HomeUiState(
-    val cards: List<Card> = emptyList(),
+    val cards: ImmutableList<HomeCardUiModel> = persistentListOf(),
     val isLoading: Boolean = true,
     val isError: Boolean = false,
 )
@@ -29,12 +34,20 @@ class HomeViewModel @Inject constructor(private val cardRepository: CardReposito
     }
 
     fun observeCards() {
-        observeJob?.cancel()
+        if (observeJob?.isActive == true) return
         _uiState.value = HomeUiState()
         observeJob = viewModelScope.launch {
             cardRepository.observeMyCards()
-                .catch { _uiState.value = HomeUiState(isLoading = false, isError = true) }
-                .collect { cards -> _uiState.value = HomeUiState(cards = cards, isLoading = false) }
+                .catch { error ->
+                    Timber.e(error)
+                    _uiState.value = HomeUiState(isLoading = false, isError = true)
+                }
+                .collect { cards ->
+                    _uiState.value = HomeUiState(
+                        cards = cards.map { it.toHomeUiModel() }.toImmutableList(),
+                        isLoading = false,
+                    )
+                }
         }
     }
 }
