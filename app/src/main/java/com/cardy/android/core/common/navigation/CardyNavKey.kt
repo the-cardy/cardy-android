@@ -14,3 +14,6 @@ data object HomeKey : NavKey
 
 @Serializable
 data class CardDetailKey(val cardId: String) : NavKey
+
+@Serializable
+data class WebViewKey(val url: String) : NavKey

@@ -32,3 +32,27 @@ val Typography = Typography(
     )
      */
 )
+
+val Bold12 = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Bold,
+    fontSize = 12.sp,
+    lineHeight = 12.sp,
+    letterSpacing = 0.sp,
+)
+
+val Regular15 = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Normal,
+    fontSize = 15.sp,
+    lineHeight = 15.sp,
+    letterSpacing = 0.sp,
+)
+
+val Bold24 = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Bold,
+    fontSize = 24.sp,
+    lineHeight = 24.sp,
+    letterSpacing = 0.sp,
+)

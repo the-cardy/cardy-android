@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.cardy.android.core.designsystem.theme.CardyTheme
+import com.cardy.android.core.designsystem.theme.White
 import com.cardy.android.presentation.main.CardyNavDisplay
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -19,7 +20,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CardyTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize(), containerColor = White) { innerPadding ->
                     CardyNavDisplay(modifier = Modifier.padding(innerPadding))
                 }
             }
