@@ -198,15 +198,3 @@ private fun CardDetailPreview(uiState: CardDetailUiState) {
 private fun CardDetailLoadedPreview() {
     CardDetailPreview(uiState = CardDetailUiState(card = dummyCardDetail, isLoading = false))
 }
-
-@Preview(name = "카드 상세 · 로딩", showBackground = true, widthDp = 360, heightDp = 780)
-@Composable
-private fun CardDetailLoadingPreview() {
-    CardDetailPreview(uiState = CardDetailUiState())
-}
-
-@Preview(name = "카드 상세 · 오류", showBackground = true, widthDp = 360, heightDp = 780)
-@Composable
-private fun CardDetailErrorPreview() {
-    CardDetailPreview(uiState = CardDetailUiState(isLoading = false, isError = true))
-}

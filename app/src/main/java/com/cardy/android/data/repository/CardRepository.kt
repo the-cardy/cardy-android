@@ -9,5 +9,6 @@ interface CardRepository {
     suspend fun getCard(cardId: String): Card?
     fun observeMyCards(): Flow<List<Card>>
     suspend fun addMyCard(cardId: String): Card?
-    suspend fun deleteMyCard(cardId: String): Card?
+    suspend fun deleteMyCard(cardId: String)
+    suspend fun hasMyCards(): Boolean
 }

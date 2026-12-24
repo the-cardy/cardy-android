@@ -11,8 +11,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -38,28 +38,28 @@ class CardDetailViewModel @Inject constructor(private val cardRepository: CardRe
 
     fun load(cardId: String) {
         loadJob?.cancel()
-        _uiState.value = CardDetailUiState()
+        _uiState.update { it.copy(card = null, isLoading = true, isError = false) }
         loadJob = viewModelScope.launch {
             try {
                 val card = cardRepository.getCard(cardId)?.toDetailUiModel()
-                _uiState.value = CardDetailUiState(card = card, isLoading = false, isError = card == null)
+                _uiState.update { it.copy(card = card, isLoading = false, isError = card == null) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e)
-                _uiState.value = CardDetailUiState(isLoading = false, isError = true)
+                _uiState.update { it.copy(card = null, isLoading = false, isError = true) }
             }
         }
     }
 
     fun delete(cardId: String) {
         if (deleteJob?.isActive == true) return
-        _uiState.value = _uiState.value.copy(isDeleting = true, deleteError = false)
+        _uiState.update { it.copy(isDeleting = true, deleteError = false) }
         deleteJob = viewModelScope.launch {
             try {
                 cardRepository.deleteMyCard(cardId)
                 val hasRemainingCards = try {
-                    cardRepository.observeMyCards().first().isNotEmpty()
+                    cardRepository.hasMyCards()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -71,9 +71,9 @@ class CardDetailViewModel @Inject constructor(private val cardRepository: CardRe
                 throw e
             } catch (e: Exception) {
                 Timber.e(e)
-                _uiState.value = _uiState.value.copy(deleteError = true)
+                _uiState.update { it.copy(deleteError = true) }
             } finally {
-                _uiState.value = _uiState.value.copy(isDeleting = false)
+                _uiState.update { it.copy(isDeleting = false) }
             }
         }
     }

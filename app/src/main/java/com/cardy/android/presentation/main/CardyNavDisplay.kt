@@ -20,9 +20,9 @@ import com.cardy.android.presentation.onboarding.OnboardingScreen
 import com.cardy.android.presentation.webview.WebViewScreen
 
 private const val PRIVACY_URL =
-    "https://app.notion.com/p/jwnnoh/cardy-43f8ee059c3881cb98b7c0ce25626c58?source=copy_link"
+    "https://jwnnoh.notion.site/cardy-e72d26d728d748519653eab338531923"
 private const val TERMS_URL =
-    "https://app.notion.com/p/jwnnoh/cardy-43f8ee059c38811b9c1bc5d1cef54b6b?source=copy_link"
+    "https://jwnnoh.notion.site/cardy-bcf59f58ad754be6a140f35767c9d678"
 
 @Composable
 fun CardyNavDisplay(startKey: NavKey, modifier: Modifier = Modifier) {
@@ -48,11 +48,12 @@ fun CardyNavDisplay(startKey: NavKey, modifier: Modifier = Modifier) {
                 OnboardingScreen(
                     onStartClick = { navigateFrom(OnboardingKey, CardAddKey) },
                     onTermsClick = { navigateFrom(OnboardingKey, WebViewKey(TERMS_URL)) },
+                    onPrivacyClick = { navigateFrom(OnboardingKey, WebViewKey(PRIVACY_URL)) },
                 )
             }
             entry<CardAddKey> {
                 CardAddScreen(
-                    showBack = false,
+                    showBack = backStack.size > 1,
                     onBackClick = ::goBack,
                     onAddComplete = {
                         if (backStack.lastOrNull() == CardAddKey) {
@@ -67,6 +68,7 @@ fun CardyNavDisplay(startKey: NavKey, modifier: Modifier = Modifier) {
                     onAddClick = { navigateFrom(HomeKey, CardAddKey) },
                     onPrivacyClick = { navigateFrom(HomeKey, WebViewKey(PRIVACY_URL)) },
                     onTermsClick = { navigateFrom(HomeKey, WebViewKey(TERMS_URL)) },
+                    onSupportClick = { navigateFrom(HomeKey, WebViewKey(SUPPORT_URL)) },
                     onCardClick = { cardId -> navigateFrom(HomeKey, CardDetailKey(cardId)) },
                     onNoCards = {
                         if (backStack.lastOrNull() == HomeKey) {

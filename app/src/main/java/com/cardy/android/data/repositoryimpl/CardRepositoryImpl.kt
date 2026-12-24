@@ -27,6 +27,7 @@ class CardRepositoryImpl @Inject constructor(private val cardLocalDataSource: Ca
     override suspend fun getCard(cardId: String): Card? = getCards().find { it.id == cardId }
 
     override fun observeMyCards(): Flow<List<Card>> = cardLocalDataSource.observeMyCardIds().map { myCardIds ->
+        if (myCardIds.isEmpty()) return@map emptyList()
         val allCards = getCards()
         val cardMap = allCards.associateBy { it.id }
         myCardIds.mapNotNull { cardMap[it] }
@@ -37,8 +38,9 @@ class CardRepositoryImpl @Inject constructor(private val cardLocalDataSource: Ca
         return if (cardLocalDataSource.addMyCardId(cardId)) card else null
     }
 
-    override suspend fun deleteMyCard(cardId: String): Card? {
+    override suspend fun deleteMyCard(cardId: String) {
         cardLocalDataSource.deleteMyCardId(cardId)
-        return getCard(cardId)
     }
+
+    override suspend fun hasMyCards(): Boolean = cardLocalDataSource.getMyCardIds().isNotEmpty()
 }

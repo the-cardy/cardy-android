@@ -13,6 +13,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -35,18 +36,21 @@ class HomeViewModel @Inject constructor(private val cardRepository: CardReposito
 
     fun observeCards() {
         if (observeJob?.isActive == true) return
-        _uiState.value = HomeUiState()
+        _uiState.update { it.copy(isLoading = true, isError = false) }
         observeJob = viewModelScope.launch {
             cardRepository.observeMyCards()
                 .catch { error ->
                     Timber.e(error)
-                    _uiState.value = HomeUiState(isLoading = false, isError = true)
+                    _uiState.update { it.copy(isLoading = false, isError = true) }
                 }
                 .collect { cards ->
-                    _uiState.value = HomeUiState(
-                        cards = cards.map { it.toHomeUiModel() }.toImmutableList(),
-                        isLoading = false,
-                    )
+                    _uiState.update {
+                        it.copy(
+                            cards = cards.map { card -> card.toHomeUiModel() }.toImmutableList(),
+                            isLoading = false,
+                            isError = false,
+                        )
+                    }
                 }
         }
     }
