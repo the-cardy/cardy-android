@@ -1,6 +1,5 @@
 package com.cardy.android.presentation.home.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,11 +7,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.cardy.android.core.common.extension.noRippleClickable
+import com.cardy.android.core.designsystem.theme.CardyTheme
+import com.cardy.android.core.designsystem.theme.Gray550
 
 @Composable
 fun HomeLegalLinks(onPrivacyClick: () -> Unit, onTermsClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -30,8 +31,18 @@ fun HomeLegalLinks(onPrivacyClick: () -> Unit, onTermsClick: () -> Unit, modifie
 private fun LegalLink(text: String, onClick: () -> Unit) {
     Text(
         text = text,
-        modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
-        style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, textDecoration = TextDecoration.Underline),
-        color = HomeColors.SecondaryText,
+        modifier = Modifier.noRippleClickable(onClick = onClick),
+        color = Gray550,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        textDecoration = TextDecoration.Underline,
     )
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun HomeLegalLinksPreview() {
+    CardyTheme {
+        HomeLegalLinks(onPrivacyClick = {}, onTermsClick = {})
+    }
 }
