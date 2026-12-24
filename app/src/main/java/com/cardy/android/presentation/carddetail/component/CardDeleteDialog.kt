@@ -1,7 +1,6 @@
 package com.cardy.android.presentation.carddetail.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,12 +20,21 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.cardy.android.core.common.extension.noRippleClickable
 import com.cardy.android.core.designsystem.theme.CardyTheme
-import com.cardy.android.presentation.home.component.HomeColors
+import com.cardy.android.core.designsystem.theme.Gray100
+import com.cardy.android.core.designsystem.theme.Gray700
+import com.cardy.android.core.designsystem.theme.Gray800
+import com.cardy.android.core.designsystem.theme.Gray900
+import com.cardy.android.core.designsystem.theme.White
 
 @Composable
 fun CardDeleteDialog(onDismiss: () -> Unit, onConfirm: () -> Unit, modifier: Modifier = Modifier) {
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(dismissOnClickOutside = false),
+    ) {
         CardDeleteDialogContent(
             onDismiss = onDismiss,
             onConfirm = onConfirm,
@@ -39,7 +47,7 @@ fun CardDeleteDialog(onDismiss: () -> Unit, onConfirm: () -> Unit, modifier: Mod
 private fun CardDeleteDialogContent(onDismiss: () -> Unit, onConfirm: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxWidth()
-            .background(HomeColors.Background, RoundedCornerShape(16.dp))
+            .background(White, RoundedCornerShape(16.dp))
             .padding(start = 16.dp, top = 24.dp, end = 16.dp, bottom = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -47,7 +55,7 @@ private fun CardDeleteDialogContent(onDismiss: () -> Unit, onConfirm: () -> Unit
         Text(
             text = "내 카드에서 삭제할까요?",
             style = TextStyle(fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold),
-            color = HomeColors.Text,
+            color = Gray900,
             textAlign = TextAlign.Center,
         )
         Row(
@@ -56,15 +64,15 @@ private fun CardDeleteDialogContent(onDismiss: () -> Unit, onConfirm: () -> Unit
         ) {
             DeleteDialogButton(
                 text = "취소",
-                background = Color(0xFFEDEDED),
-                textColor = Color(0xFF4D4D4D),
+                background = Gray100,
+                textColor = Gray700,
                 onClick = onDismiss,
                 modifier = Modifier.weight(1f),
             )
             DeleteDialogButton(
                 text = "삭제",
-                background = HomeColors.Add,
-                textColor = Color.White,
+                background = Gray800,
+                textColor = White,
                 onClick = onConfirm,
                 modifier = Modifier.weight(1f),
             )
@@ -84,7 +92,7 @@ private fun DeleteDialogButton(
         text = text,
         modifier = modifier
             .background(background, RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .noRippleClickable(onClick = onClick)
             .padding(vertical = 12.dp),
         style = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium),
         color = textColor,
