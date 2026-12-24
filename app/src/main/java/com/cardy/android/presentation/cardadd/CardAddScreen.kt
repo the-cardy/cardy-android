@@ -2,6 +2,7 @@ package com.cardy.android.presentation.cardadd
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
@@ -45,6 +46,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.cardy.android.R
 import com.cardy.android.core.common.extension.noRippleClickable
 import com.cardy.android.core.designsystem.theme.CardyTheme
+import com.cardy.android.core.designsystem.theme.Gray100
 import com.cardy.android.core.designsystem.theme.Gray300
 import com.cardy.android.core.designsystem.theme.Gray500
 import com.cardy.android.core.designsystem.theme.Gray600
@@ -73,9 +75,14 @@ fun CardAddScreen(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val cards by viewModel.cards.collectAsStateWithLifecycle()
+    val isLoadFailed by viewModel.isLoadFailed.collectAsStateWithLifecycle()
     val currentOnAddComplete by rememberUpdatedState(onAddComplete)
     var query by rememberSaveable { mutableStateOf("") }
     var selectedIds by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val newSelectedIds = remember(cards, selectedIds) {
+        val addedIds = cards.filter { it.isAdded }.map { it.id }.toSet()
+        (selectedIds - addedIds).toImmutableSet()
+    }
     val searchedCards = remember(cards, query) {
         val keyword = query.toSearchText()
         cards
@@ -100,15 +107,17 @@ fun CardAddScreen(
     CardAddContent(
         query = query,
         cards = searchedCards,
-        selectedIds = selectedIds.toImmutableSet(),
+        selectedIds = newSelectedIds,
         isAllAdded = cards.isNotEmpty() && cards.all { it.isAdded },
+        isLoadFailed = isLoadFailed,
         showBack = showBack,
         onBackClick = onBackClick,
+        onRetryClick = viewModel::loadCards,
         onQueryChange = { query = it },
         onCardClick = { id ->
             selectedIds = if (id in selectedIds) selectedIds - id else selectedIds + id
         },
-        onAddClick = { viewModel.addCards(selectedIds) },
+        onAddClick = { viewModel.addCards(newSelectedIds) },
         modifier = modifier,
     )
 }
@@ -122,8 +131,10 @@ private fun CardAddContent(
     cards: ImmutableList<CardAddUiModel>,
     selectedIds: ImmutableSet<String>,
     isAllAdded: Boolean,
+    isLoadFailed: Boolean,
     showBack: Boolean,
     onBackClick: () -> Unit,
+    onRetryClick: () -> Unit,
     onQueryChange: (String) -> Unit,
     onCardClick: (String) -> Unit,
     onAddClick: () -> Unit,
@@ -162,7 +173,30 @@ private fun CardAddContent(
 
         CardAddSearchField(query = query, onQueryChange = onQueryChange)
 
-        if (cards.isEmpty() && query.isNotEmpty()) {
+        if (isLoadFailed) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(top = 114.dp),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                Button(
+                    onClick = onRetryClick,
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Gray100,
+                        contentColor = Gray800,
+                    ),
+                ) {
+                    Text(
+                        text = "다시 시도",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+        } else if (cards.isEmpty() && query.isNotEmpty()) {
             Text(
                 text = "검색 결과가 없어요",
                 modifier = Modifier
@@ -231,6 +265,7 @@ private fun CardAddPreview(
     query: String = "",
     cards: ImmutableList<CardAddUiModel> = dummyCards,
     selectedIds: ImmutableSet<String> = persistentSetOf(),
+    isLoadFailed: Boolean = false,
 ) {
     CardyTheme {
         CardAddContent(
@@ -238,8 +273,10 @@ private fun CardAddPreview(
             cards = cards,
             selectedIds = selectedIds,
             isAllAdded = cards.isNotEmpty() && cards.all { it.isAdded },
+            isLoadFailed = isLoadFailed,
             showBack = true,
             onBackClick = {},
+            onRetryClick = {},
             onQueryChange = {},
             onCardClick = {},
             onAddClick = {},
@@ -257,6 +294,12 @@ private fun CardAddSelectedPreview() {
 @Composable
 private fun CardAddNoResultPreview() {
     CardAddPreview(query = "현대카드", cards = persistentListOf())
+}
+
+@Preview(name = "불러오기 실패", showBackground = true, widthDp = 360, heightDp = 780)
+@Composable
+private fun CardAddLoadFailedPreview() {
+    CardAddPreview(cards = persistentListOf(), isLoadFailed = true)
 }
 
 @Preview(name = "모두 추가함", showBackground = true, widthDp = 360, heightDp = 780)
