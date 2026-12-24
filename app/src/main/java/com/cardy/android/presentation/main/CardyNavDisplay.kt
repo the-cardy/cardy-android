@@ -32,7 +32,15 @@ fun CardyNavDisplay(modifier: Modifier = Modifier) {
                     onTermsClick = { backStack.add(WebViewKey(TERMS_URL)) },
                 )
             }
-            entry<CardAddKey> { CardAddScreen() }
+            entry<CardAddKey> {
+                CardAddScreen(
+                    onBackClick = { backStack.removeLastOrNull() },
+                    onAddClick = {
+                        backStack.clear()
+                        backStack.add(HomeKey)
+                    },
+                )
+            }
             entry<HomeKey> { HomeScreen() }
             entry<CardDetailKey> { CardDetailScreen() }
             entry<WebViewKey> { key -> WebViewScreen(url = key.url) }
