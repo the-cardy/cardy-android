@@ -38,7 +38,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.cardy.android.R
 import com.cardy.android.core.common.extension.noRippleClickable
 import com.cardy.android.core.designsystem.theme.CardyTheme
@@ -68,6 +71,7 @@ fun CardAddScreen(
     viewModel: CardAddViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val cards by viewModel.cards.collectAsStateWithLifecycle()
     val currentOnAddComplete by rememberUpdatedState(onAddComplete)
     var query by rememberSaveable { mutableStateOf("") }
@@ -82,11 +86,13 @@ fun CardAddScreen(
             .toImmutableList()
     }
 
-    LaunchedEffect(viewModel) {
-        viewModel.event.collect { event ->
-            when (event) {
-                CardAddEvent.AddCompleted -> currentOnAddComplete()
-                CardAddEvent.Failed -> Toast.makeText(context, "다시 시도해 주세요", Toast.LENGTH_SHORT).show()
+    LaunchedEffect(viewModel, lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            viewModel.event.collect { event ->
+                when (event) {
+                    CardAddEvent.AddCompleted -> currentOnAddComplete()
+                    CardAddEvent.Failed -> Toast.makeText(context, "다시 시도해 주세요", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
