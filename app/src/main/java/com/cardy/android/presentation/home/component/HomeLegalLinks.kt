@@ -47,6 +47,6 @@ private fun LegalLink(text: String, onClick: () -> Unit, modifier: Modifier = Mo
 @Composable
 private fun HomeLegalLinksPreview() {
     CardyTheme {
-        HomeLegalLinks(onPrivacyClick = {}, onTermsClick = {}, onSupportClick = {})
+        HomeLegalLinks(onPrivacyClick = {}, onTermsClick = {})
     }
 }
