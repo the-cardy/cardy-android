@@ -2,8 +2,11 @@ package com.cardy.android.presentation.main
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.cardy.android.core.common.navigation.CardAddKey
 import com.cardy.android.core.common.navigation.CardDetailKey
@@ -19,12 +22,16 @@ import com.cardy.android.presentation.webview.WebViewScreen
 private const val TERMS_URL = "https://jwnnoh.notion.site/cardy-bcf59f58ad754be6a140f35767c9d678"
 
 @Composable
-fun CardyNavDisplay(modifier: Modifier = Modifier) {
-    val backStack = rememberNavBackStack(OnboardingKey)
+fun CardyNavDisplay(startKey: NavKey, modifier: Modifier = Modifier) {
+    val backStack = rememberNavBackStack(startKey)
 
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
         entryProvider = entryProvider {
             entry<OnboardingKey> {
                 OnboardingScreen(
@@ -35,7 +42,7 @@ fun CardyNavDisplay(modifier: Modifier = Modifier) {
             entry<CardAddKey> {
                 CardAddScreen(
                     onBackClick = { backStack.removeLastOrNull() },
-                    onAddClick = {
+                    onAddComplete = {
                         backStack.clear()
                         backStack.add(HomeKey)
                     },

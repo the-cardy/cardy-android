@@ -42,6 +42,7 @@ import com.cardy.android.presentation.cardadd.model.dummyCards
 @Composable
 fun CardAddItem(card: CardAddUiModel, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(12.dp)
+    val addedAlpha = if (card.isAdded) 0.5f else 1f
 
     Row(
         modifier = modifier
@@ -63,15 +64,14 @@ fun CardAddItem(card: CardAddUiModel, isSelected: Boolean, onClick: () -> Unit, 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
-            modifier = Modifier
-                .weight(1f)
-                .alpha(if (card.isAdded) 0.5f else 1f),
+            modifier = Modifier.weight(1f),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
                     .size(width = 54.dp, height = 36.dp)
+                    .alpha(addedAlpha)
                     .clip(RoundedCornerShape(4.dp))
                     .background(Gray400),
                 contentAlignment = Alignment.BottomStart,
@@ -95,13 +95,14 @@ fun CardAddItem(card: CardAddUiModel, isSelected: Boolean, onClick: () -> Unit, 
             Column {
                 Text(
                     text = card.name,
-                    color = Gray900,
+                    color = if (card.isAdded) Gray700 else Gray900,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     lineHeight = 20.sp,
                 )
                 Text(
                     text = card.type,
+                    modifier = Modifier.alpha(addedAlpha),
                     color = Gray500,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,

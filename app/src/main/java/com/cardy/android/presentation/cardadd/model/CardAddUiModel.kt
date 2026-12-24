@@ -1,14 +1,27 @@
 package com.cardy.android.presentation.cardadd.model
 
+import com.cardy.android.data.model.Card
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 
 data class CardAddUiModel(
     val id: String,
     val issuer: String,
     val name: String,
     val type: String,
+    val issuerSearchNames: ImmutableList<String> = persistentListOf(),
     val imageUrl: String? = null,
     val isAdded: Boolean = false,
+)
+
+fun Card.toUiModel(isAdded: Boolean) = CardAddUiModel(
+    id = id,
+    issuer = issuer,
+    name = name,
+    type = type,
+    issuerSearchNames = issuerSearchNames.toImmutableList(),
+    isAdded = isAdded,
 )
 
 val dummyCards = persistentListOf(

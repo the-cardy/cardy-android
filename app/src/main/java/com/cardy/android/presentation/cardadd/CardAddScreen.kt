@@ -1,12 +1,17 @@
 package com.cardy.android.presentation.cardadd
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,18 +22,23 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cardy.android.R
 import com.cardy.android.core.common.extension.noRippleClickable
 import com.cardy.android.core.designsystem.theme.CardyTheme
@@ -52,39 +62,54 @@ import kotlinx.collections.immutable.toImmutableSet
 @Composable
 fun CardAddScreen(
     onBackClick: () -> Unit,
-    onAddClick: () -> Unit,
+    onAddComplete: () -> Unit,
     modifier: Modifier = Modifier,
-    cards: ImmutableList<CardAddUiModel> = dummyCards,
     showBack: Boolean = true,
+    viewModel: CardAddViewModel = hiltViewModel(),
 ) {
+    val context = LocalContext.current
+    val cards by viewModel.cards.collectAsStateWithLifecycle()
+    val currentOnAddComplete by rememberUpdatedState(onAddComplete)
     var query by rememberSaveable { mutableStateOf("") }
     var selectedIds by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val searchedCards = remember(cards, query) {
         val keyword = query.toSearchText()
         cards
-            .filter { (it.issuer + it.name).toSearchText().contains(keyword) }
+            .filter { card ->
+                (card.issuerSearchNames + "").any { (it + card.name).toSearchText().contains(keyword) }
+            }
             .sortedBy { it.isAdded }
             .toImmutableList()
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.event.collect { event ->
+            when (event) {
+                CardAddEvent.AddCompleted -> currentOnAddComplete()
+                CardAddEvent.Failed -> Toast.makeText(context, "다시 시도해 주세요", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     CardAddContent(
         query = query,
         cards = searchedCards,
         selectedIds = selectedIds.toImmutableSet(),
-        isAllAdded = cards.all { it.isAdded },
+        isAllAdded = cards.isNotEmpty() && cards.all { it.isAdded },
         showBack = showBack,
         onBackClick = onBackClick,
         onQueryChange = { query = it },
         onCardClick = { id ->
             selectedIds = if (id in selectedIds) selectedIds - id else selectedIds + id
         },
-        onAddClick = onAddClick,
+        onAddClick = { viewModel.addCards(selectedIds) },
         modifier = modifier,
     )
 }
 
 private fun String.toSearchText() = filter { it.isLetterOrDigit() }.lowercase()
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CardAddContent(
     query: String,
@@ -101,6 +126,7 @@ private fun CardAddContent(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .imePadding()
             .padding(horizontal = 20.dp),
     ) {
         Spacer(modifier = Modifier.height(64.dp))
@@ -130,7 +156,7 @@ private fun CardAddContent(
 
         CardAddSearchField(query = query, onQueryChange = onQueryChange)
 
-        if (cards.isEmpty()) {
+        if (cards.isEmpty() && query.isNotEmpty()) {
             Text(
                 text = "검색 결과가 없어요",
                 modifier = Modifier
@@ -168,7 +194,7 @@ private fun CardAddContent(
             }
         }
 
-        if (!isAllAdded) {
+        if (!isAllAdded && !WindowInsets.isImeVisible) {
             Button(
                 onClick = onAddClick,
                 modifier = Modifier.fillMaxWidth(),
