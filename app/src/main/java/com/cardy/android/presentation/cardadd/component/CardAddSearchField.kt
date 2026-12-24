@@ -1,7 +1,9 @@
 package com.cardy.android.presentation.cardadd.component
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,10 +22,12 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cardy.android.R
 import com.cardy.android.core.common.extension.noRippleClickable
+import com.cardy.android.core.designsystem.theme.CardyTheme
 import com.cardy.android.core.designsystem.theme.Gray100
 import com.cardy.android.core.designsystem.theme.Gray500
 import com.cardy.android.core.designsystem.theme.Gray700
@@ -73,4 +77,18 @@ fun CardAddSearchField(query: String, onQueryChange: (String) -> Unit, modifier:
             }
         },
     )
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun CardAddSearchFieldPreview() {
+    CardyTheme {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            CardAddSearchField(query = "", onQueryChange = {})
+            CardAddSearchField(query = "국민카드", onQueryChange = {})
+        }
+    }
 }
