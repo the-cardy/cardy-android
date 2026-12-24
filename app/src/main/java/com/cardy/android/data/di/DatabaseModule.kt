@@ -28,7 +28,7 @@ object DatabaseModule {
         context,
         CardyDatabase::class.java,
         "cardy.db",
-    ).fallbackToDestructiveMigration().build()
+    ).build()
 
     @Provides
     @Singleton

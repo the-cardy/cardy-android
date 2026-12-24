@@ -5,7 +5,7 @@ import androidx.room3.RoomDatabase
 import com.cardy.android.data.local.dao.MyCardDao
 import com.cardy.android.data.local.entity.MyCardEntity
 
-@Database(entities = [MyCardEntity::class], version = 1, exportSchema = false)
+@Database(entities = [MyCardEntity::class], version = 1, exportSchema = true)
 abstract class CardyDatabase : RoomDatabase() {
     abstract fun myCardDao(): MyCardDao
 }
