@@ -46,7 +46,6 @@ import com.cardy.android.core.designsystem.theme.remainingTopPadding
 fun OnboardingScreen(
     onStartClick: () -> Unit,
     onTermsClick: () -> Unit,
-    onPrivacyClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -127,16 +126,6 @@ fun OnboardingScreen(
             lineHeight = 16.sp,
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = "개인정보처리방침",
-            modifier = Modifier.align(Alignment.CenterHorizontally).clickable(onClick = onPrivacyClick),
-            color = Gray500,
-            fontSize = 12.sp,
-            lineHeight = 16.sp,
-            textDecoration = TextDecoration.Underline,
-        )
-
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
@@ -165,6 +154,6 @@ fun OnboardingScreen(
 @Composable
 private fun OnboardingScreenPreview() {
     CardyTheme {
-        OnboardingScreen(onStartClick = {}, onTermsClick = {}, onPrivacyClick = {})
+        OnboardingScreen(onStartClick = {}, onTermsClick = {}, )
     }
 }
