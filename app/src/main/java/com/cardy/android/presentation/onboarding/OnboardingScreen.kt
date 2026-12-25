@@ -85,21 +85,10 @@ fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifie
                 lineHeight = 20.sp,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
 
-            AsyncImage(
-                model = null,
-                contentDescription = "내 카드와 업종별 혜택 목록",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(323f / 435f)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Gray200),
-                contentScale = ContentScale.Crop,
-            )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.weight(1f))
 
         Text(
             text = buildAnnotatedString {
