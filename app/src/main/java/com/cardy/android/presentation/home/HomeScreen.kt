@@ -38,6 +38,7 @@ fun HomeScreen(
     onNoCards: () -> Unit,
     onPrivacyClick: () -> Unit,
     onTermsClick: () -> Unit,
+    onSupportClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -54,6 +55,7 @@ fun HomeScreen(
         onRetryClick = viewModel::observeCards,
         onPrivacyClick = onPrivacyClick,
         onTermsClick = onTermsClick,
+        onSupportClick = onSupportClick,
         modifier = modifier,
     )
 }
@@ -66,6 +68,7 @@ private fun HomeContent(
     onRetryClick: () -> Unit,
     onPrivacyClick: () -> Unit,
     onTermsClick: () -> Unit,
+    onSupportClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -111,7 +114,7 @@ private fun HomeContent(
         }
         HomeLegalLinks(
             onPrivacyClick = onPrivacyClick,
-            onTermsClick = onTermsClick,
+            onTermsClick = onTermsClick
         )
     }
 }
@@ -125,7 +128,7 @@ private fun HomePreview(uiState: HomeUiState) {
             onCardClick = {},
             onRetryClick = {},
             onPrivacyClick = {},
-            onTermsClick = {},
+            onTermsClick = {}
         )
     }
 }

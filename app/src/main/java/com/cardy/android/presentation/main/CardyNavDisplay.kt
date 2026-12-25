@@ -49,7 +49,6 @@ fun CardyNavDisplay(startKey: NavKey, modifier: Modifier = Modifier) {
                 OnboardingScreen(
                     onStartClick = { navigateFrom(OnboardingKey, CardAddKey) },
                     onTermsClick = { navigateFrom(OnboardingKey, WebViewKey(TERMS_URL)) },
-                    onPrivacyClick = { navigateFrom(OnboardingKey, WebViewKey(PRIVACY_URL)) },
                 )
             }
             entry<CardAddKey> {
