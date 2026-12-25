@@ -3,7 +3,6 @@ package com.cardy.android.presentation.onboarding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,8 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -29,7 +26,6 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.cardy.android.core.designsystem.theme.CardyTheme
 import com.cardy.android.core.designsystem.theme.Gray200
 import com.cardy.android.core.designsystem.theme.Gray500
@@ -84,8 +80,6 @@ fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifie
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
             )
-
-
         }
 
         Spacer(modifier = Modifier.weight(1f))
