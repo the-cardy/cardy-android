@@ -114,7 +114,7 @@ private fun HomeContent(
         }
         HomeLegalLinks(
             onPrivacyClick = onPrivacyClick,
-            onTermsClick = onTermsClick
+            onTermsClick = onTermsClick,
         )
     }
 }
@@ -128,7 +128,7 @@ private fun HomePreview(uiState: HomeUiState) {
             onCardClick = {},
             onRetryClick = {},
             onPrivacyClick = {},
-            onTermsClick = {}
+            onTermsClick = {},
         )
     }
 }
