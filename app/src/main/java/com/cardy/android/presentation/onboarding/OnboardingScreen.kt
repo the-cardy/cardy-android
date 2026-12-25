@@ -1,7 +1,6 @@
 package com.cardy.android.presentation.onboarding
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -43,11 +42,7 @@ import com.cardy.android.core.designsystem.theme.remainingBottomPadding
 import com.cardy.android.core.designsystem.theme.remainingTopPadding
 
 @Composable
-fun OnboardingScreen(
-    onStartClick: () -> Unit,
-    onTermsClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -154,6 +149,6 @@ fun OnboardingScreen(
 @Composable
 private fun OnboardingScreenPreview() {
     CardyTheme {
-        OnboardingScreen(onStartClick = {}, onTermsClick = {}, )
+        OnboardingScreen(onStartClick = {}, onTermsClick = {})
     }
 }
