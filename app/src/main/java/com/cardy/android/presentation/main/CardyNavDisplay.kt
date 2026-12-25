@@ -1,5 +1,6 @@
 package com.cardy.android.presentation.main
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -52,9 +53,18 @@ fun CardyNavDisplay(startKey: NavKey, modifier: Modifier = Modifier) {
                 )
             }
             entry<CardAddKey> {
+                fun exitCardAdd() {
+                    if (backStack.lastOrNull() != CardAddKey) return
+                    if (backStack.size > 1) {
+                        goBack()
+                    } else {
+                        backStack[0] = OnboardingKey
+                    }
+                }
+
+                BackHandler(enabled = backStack.size == 1, onBack = ::exitCardAdd)
                 CardAddScreen(
-                    showBack = backStack.size > 1,
-                    onBackClick = ::goBack,
+                    onBackClick = ::exitCardAdd,
                     onAddComplete = {
                         if (backStack.lastOrNull() == CardAddKey) {
                             backStack.clear()
@@ -68,7 +78,6 @@ fun CardyNavDisplay(startKey: NavKey, modifier: Modifier = Modifier) {
                     onAddClick = { navigateFrom(HomeKey, CardAddKey) },
                     onPrivacyClick = { navigateFrom(HomeKey, WebViewKey(PRIVACY_URL)) },
                     onTermsClick = { navigateFrom(HomeKey, WebViewKey(TERMS_URL)) },
-                    onSupportClick = { navigateFrom(HomeKey, WebViewKey(SUPPORT_URL)) },
                     onCardClick = { cardId -> navigateFrom(HomeKey, CardDetailKey(cardId)) },
                     onNoCards = {
                         if (backStack.lastOrNull() == HomeKey) {

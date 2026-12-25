@@ -71,7 +71,6 @@ fun CardAddScreen(
     onBackClick: () -> Unit,
     onAddComplete: () -> Unit,
     modifier: Modifier = Modifier,
-    showBack: Boolean = true,
     viewModel: CardAddViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -112,7 +111,6 @@ fun CardAddScreen(
         selectedIds = newSelectedIds,
         isAllAdded = cards.isNotEmpty() && cards.all { it.isAdded },
         isLoadFailed = isLoadFailed,
-        showBack = showBack,
         onBackClick = onBackClick,
         onRetryClick = viewModel::loadCards,
         onQueryChange = { query = it },
@@ -134,7 +132,6 @@ private fun CardAddContent(
     selectedIds: ImmutableSet<String>,
     isAllAdded: Boolean,
     isLoadFailed: Boolean,
-    showBack: Boolean,
     onBackClick: () -> Unit,
     onRetryClick: () -> Unit,
     onQueryChange: (String) -> Unit,
@@ -150,18 +147,16 @@ private fun CardAddContent(
     ) {
         Spacer(modifier = Modifier.height(remainingTopPadding(64.dp)))
 
-        if (showBack) {
-            Icon(
-                painter = painterResource(R.drawable.ic_back),
-                contentDescription = "뒤로가기",
-                modifier = Modifier
-                    .size(20.dp)
-                    .noRippleClickable(onClick = onBackClick),
-                tint = Gray900,
-            )
+        Icon(
+            painter = painterResource(R.drawable.ic_back),
+            contentDescription = "뒤로가기",
+            modifier = Modifier
+                .size(20.dp)
+                .noRippleClickable(onClick = onBackClick),
+            tint = Gray900,
+        )
 
-            Spacer(modifier = Modifier.height(14.dp))
-        }
+        Spacer(modifier = Modifier.height(14.dp))
 
         Text(
             text = if (isAllAdded) "카드를 모두 추가했어요" else "추가할 카드를 골라 주세요",
@@ -276,7 +271,6 @@ private fun CardAddPreview(
             selectedIds = selectedIds,
             isAllAdded = cards.isNotEmpty() && cards.all { it.isAdded },
             isLoadFailed = isLoadFailed,
-            showBack = true,
             onBackClick = {},
             onRetryClick = {},
             onQueryChange = {},

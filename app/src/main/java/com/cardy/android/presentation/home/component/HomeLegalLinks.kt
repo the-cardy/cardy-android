@@ -16,11 +16,7 @@ import com.cardy.android.core.designsystem.theme.CardyTheme
 import com.cardy.android.core.designsystem.theme.Gray550
 
 @Composable
-fun HomeLegalLinks(
-    onPrivacyClick: () -> Unit,
-    onTermsClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun HomeLegalLinks(onPrivacyClick: () -> Unit, onTermsClick: () -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally),
@@ -47,6 +43,6 @@ private fun LegalLink(text: String, onClick: () -> Unit, modifier: Modifier = Mo
 @Composable
 private fun HomeLegalLinksPreview() {
     CardyTheme {
-        HomeLegalLinks(onPrivacyClick = {}, onTermsClick = {}, onSupportClick = {})
+        HomeLegalLinks(onPrivacyClick = {}, onTermsClick = {})
     }
 }
