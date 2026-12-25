@@ -53,6 +53,8 @@ import com.cardy.android.core.designsystem.theme.Gray600
 import com.cardy.android.core.designsystem.theme.Gray800
 import com.cardy.android.core.designsystem.theme.Gray900
 import com.cardy.android.core.designsystem.theme.White
+import com.cardy.android.core.designsystem.theme.remainingBottomPadding
+import com.cardy.android.core.designsystem.theme.remainingTopPadding
 import com.cardy.android.presentation.cardadd.component.CardAddItem
 import com.cardy.android.presentation.cardadd.component.CardAddSearchField
 import com.cardy.android.presentation.cardadd.model.CardAddUiModel
@@ -69,7 +71,6 @@ fun CardAddScreen(
     onBackClick: () -> Unit,
     onAddComplete: () -> Unit,
     modifier: Modifier = Modifier,
-    showBack: Boolean = true,
     viewModel: CardAddViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -110,7 +111,6 @@ fun CardAddScreen(
         selectedIds = newSelectedIds,
         isAllAdded = cards.isNotEmpty() && cards.all { it.isAdded },
         isLoadFailed = isLoadFailed,
-        showBack = showBack,
         onBackClick = onBackClick,
         onRetryClick = viewModel::loadCards,
         onQueryChange = { query = it },
@@ -132,7 +132,6 @@ private fun CardAddContent(
     selectedIds: ImmutableSet<String>,
     isAllAdded: Boolean,
     isLoadFailed: Boolean,
-    showBack: Boolean,
     onBackClick: () -> Unit,
     onRetryClick: () -> Unit,
     onQueryChange: (String) -> Unit,
@@ -146,20 +145,18 @@ private fun CardAddContent(
             .imePadding()
             .padding(horizontal = 20.dp),
     ) {
-        Spacer(modifier = Modifier.height(64.dp))
+        Spacer(modifier = Modifier.height(remainingTopPadding(64.dp)))
 
-        if (showBack) {
-            Icon(
-                painter = painterResource(R.drawable.ic_back),
-                contentDescription = "뒤로가기",
-                modifier = Modifier
-                    .size(20.dp)
-                    .noRippleClickable(onClick = onBackClick),
-                tint = Gray900,
-            )
+        Icon(
+            painter = painterResource(R.drawable.ic_back),
+            contentDescription = "뒤로가기",
+            modifier = Modifier
+                .size(20.dp)
+                .noRippleClickable(onClick = onBackClick),
+            tint = Gray900,
+        )
 
-            Spacer(modifier = Modifier.height(14.dp))
-        }
+        Spacer(modifier = Modifier.height(14.dp))
 
         Text(
             text = if (isAllAdded) "카드를 모두 추가했어요" else "추가할 카드를 골라 주세요",
@@ -255,7 +252,7 @@ private fun CardAddContent(
                 )
             }
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(remainingBottomPadding(40.dp)))
         }
     }
 }
@@ -274,7 +271,6 @@ private fun CardAddPreview(
             selectedIds = selectedIds,
             isAllAdded = cards.isNotEmpty() && cards.all { it.isAdded },
             isLoadFailed = isLoadFailed,
-            showBack = true,
             onBackClick = {},
             onRetryClick = {},
             onQueryChange = {},

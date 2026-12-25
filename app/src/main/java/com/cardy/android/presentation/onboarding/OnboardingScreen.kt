@@ -3,7 +3,6 @@ package com.cardy.android.presentation.onboarding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,8 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -29,7 +26,6 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.cardy.android.core.designsystem.theme.CardyTheme
 import com.cardy.android.core.designsystem.theme.Gray200
 import com.cardy.android.core.designsystem.theme.Gray500
@@ -38,6 +34,8 @@ import com.cardy.android.core.designsystem.theme.Gray700
 import com.cardy.android.core.designsystem.theme.Gray800
 import com.cardy.android.core.designsystem.theme.Gray900
 import com.cardy.android.core.designsystem.theme.White
+import com.cardy.android.core.designsystem.theme.remainingBottomPadding
+import com.cardy.android.core.designsystem.theme.remainingTopPadding
 
 @Composable
 fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -51,7 +49,7 @@ fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifie
                 .weight(1f)
                 .verticalScroll(rememberScrollState()),
         ) {
-            Spacer(modifier = Modifier.height(72.dp))
+            Spacer(modifier = Modifier.height(remainingTopPadding(72.dp)))
 
             Text(
                 text = "내 카드 혜택 모아보기",
@@ -82,22 +80,9 @@ fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifie
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
             )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            AsyncImage(
-                model = null,
-                contentDescription = "내 카드와 업종별 혜택 목록",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(323f / 435f)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Gray200),
-                contentScale = ContentScale.Crop,
-            )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.weight(1f))
 
         Text(
             text = buildAnnotatedString {
@@ -139,7 +124,7 @@ fun OnboardingScreen(onStartClick: () -> Unit, onTermsClick: () -> Unit, modifie
             )
         }
 
-        Spacer(modifier = Modifier.height(40.dp))
+        Spacer(modifier = Modifier.height(remainingBottomPadding(40.dp)))
     }
 }
 
