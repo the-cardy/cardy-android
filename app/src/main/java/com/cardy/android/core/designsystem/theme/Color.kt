@@ -269,8 +269,7 @@ private fun CardyColorPreview() {
             colorGroups.forEach { (category, colorList) ->
                 Text(
                     text= category,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = CardyTheme.typography.title4,
                 )
 
                 FlowRow(
