@@ -258,7 +258,7 @@ val defaultCardyColors = CardyColors(
 
 @Preview(showBackground = true, heightDp = 1000)
 @Composable
-fun CardyColorPreview() {
+private fun CardyColorPreview() {
     CardyTheme{
         val colorGroups = CardyTheme.colors.groupedColors
 

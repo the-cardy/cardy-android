@@ -17,7 +17,6 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.cardy.android.R.font.*
 
-
 // Set of Material typography styles to start with
 val Typography = Typography(
     bodyLarge = TextStyle(
@@ -149,7 +148,7 @@ val defaultCardyTypography: CardyTypography
 
 @Preview(showBackground = true)
 @Composable
-fun CardyTypographyPreview() {
+private fun CardyTypographyPreview() {
     CardyTheme {
         val typographyList = CardyTheme.typography.allTypography
 
