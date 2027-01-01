@@ -256,7 +256,7 @@ val defaultCardyColors = CardyColors(
     iconInverse = white,
 )
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, heightDp = 1000)
 @Composable
 fun CardyColorPreview() {
     CardyTheme{
@@ -274,9 +274,11 @@ fun CardyColorPreview() {
                 )
 
                 FlowRow(
-                    maxItemsInEachRow = 4,
+                    maxItemsInEachRow = 6,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    colorList.forEach { (name,color) ->
+                    colorList.forEach { (_,color) ->
                         Box(
                             modifier = Modifier
                                 .size(50.dp)
@@ -288,4 +290,3 @@ fun CardyColorPreview() {
         }
     }
 }
-

@@ -1,17 +1,22 @@
 package com.cardy.android.core.designsystem.theme
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.cardy.android.R.font.*
+
 
 // Set of Material typography styles to start with
 val Typography = Typography(
@@ -92,7 +97,28 @@ data class CardyTypography(
     val caption2: TextStyle,
     val caption3: TextStyle,
 
-)
+) {
+    val allTypography: List<Pair<String, TextStyle>>
+        get() = listOf(
+            "display" to display,
+
+            "title1" to title1,
+            "title2" to title2,
+            "title3" to title3,
+            "title4" to title4,
+
+            "subtitle1" to subtitle1,
+            "subtitle2" to subtitle2,
+
+            "body1" to body1,
+            "body2" to body2,
+            "body3" to body3,
+
+            "caption1" to caption1,
+            "caption2" to caption2,
+            "caption3" to caption3,
+        )
+}
 
 val defaultCardyTypography: CardyTypography
     @Composable
@@ -120,3 +146,23 @@ val defaultCardyTypography: CardyTypography
             caption3 = baseStyle.copy(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
         )
     }
+
+@Preview(showBackground = true)
+@Composable
+fun CardyTypographyPreview() {
+    CardyTheme {
+        val typographyList = CardyTheme.typography.allTypography
+
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            typographyList.forEach { (name, style) ->
+                Text(
+                    text = name,
+                    style = style,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+            }
+        }
+    }
+}
