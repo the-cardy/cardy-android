@@ -15,7 +15,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.cardy.android.R.font.*
+import com.cardy.android.R.font.pretendard_bold
+import com.cardy.android.R.font.pretendard_medium
+import com.cardy.android.R.font.pretendard_regular
+import com.cardy.android.R.font.pretendard_semibold
 
 // Set of Material typography styles to start with
 val Typography = Typography(
@@ -153,13 +156,13 @@ private fun CardyTypographyPreview() {
         val typographyList = CardyTheme.typography.allTypography
 
         Column(
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             typographyList.forEach { (name, style) ->
                 Text(
                     text = name,
                     style = style,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    modifier = Modifier.padding(bottom = 8.dp),
                 )
             }
         }

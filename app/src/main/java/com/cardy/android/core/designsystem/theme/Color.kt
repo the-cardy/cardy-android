@@ -12,10 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
@@ -127,7 +125,7 @@ data class CardyColors(
     val iconSubtle: Color,
     val iconBrand: Color,
     val iconInverse: Color,
-){
+) {
     val groupedColors: List<Pair<String, List<Pair<String, Color>>>>
         get() = listOf(
             "Base" to listOf(
@@ -259,29 +257,29 @@ val defaultCardyColors = CardyColors(
 @Preview(showBackground = true, heightDp = 1000)
 @Composable
 private fun CardyColorPreview() {
-    CardyTheme{
+    CardyTheme {
         val colorGroups = CardyTheme.colors.groupedColors
 
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             colorGroups.forEach { (category, colorList) ->
                 Text(
-                    text= category,
+                    text = category,
                     style = CardyTheme.typography.title4,
                 )
 
                 FlowRow(
                     maxItemsInEachRow = 6,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    colorList.forEach { (_,color) ->
+                    colorList.forEach { (_, color) ->
                         Box(
                             modifier = Modifier
                                 .size(50.dp)
-                                .background(color)
+                                .background(color),
                         )
                     }
                 }

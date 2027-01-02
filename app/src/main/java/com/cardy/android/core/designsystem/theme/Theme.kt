@@ -15,17 +15,17 @@ import androidx.compose.ui.platform.LocalContext
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
     secondary = PurpleGrey80,
-    tertiary = Pink80
+    tertiary = Pink80,
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Purple40,
     secondary = PurpleGrey40,
-    tertiary = Pink40
+    tertiary = Pink40,
 )
 
 val LocalCardyColors = staticCompositionLocalOf { defaultCardyColors }
-val LocalCardyTypography = staticCompositionLocalOf<CardyTypography>{ error("No Typography Provide")}
+val LocalCardyTypography = staticCompositionLocalOf<CardyTypography> { error("No Typography Provide") }
 
 @Composable
 fun CardyTheme(
@@ -34,7 +34,7 @@ fun CardyTheme(
     dynamicColor: Boolean = true,
     color: CardyColors = defaultCardyColors,
     typography: CardyTypography = defaultCardyTypography,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
