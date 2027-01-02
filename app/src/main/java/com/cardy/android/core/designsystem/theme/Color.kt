@@ -125,71 +125,7 @@ data class CardyColors(
     val iconSubtle: Color,
     val iconBrand: Color,
     val iconInverse: Color,
-) {
-    val groupedColors: List<Pair<String, List<Pair<String, Color>>>>
-        get() = listOf(
-            "Base" to listOf(
-                "white" to white,
-                "black" to black,
-                "background" to background,
-            ),
-            "Primary" to listOf(
-                "blue300" to blue300,
-                "blue500" to blue500,
-                "blue600" to blue600,
-                "blue900" to blue900,
-            ),
-            "Neutral" to listOf(
-                "gray10" to gray10,
-                "gray30" to gray30,
-                "gray50" to gray50,
-                "gray70" to gray70,
-                "gray100" to gray100,
-                "gray200" to gray200,
-                "gray300" to gray300,
-                "gray400" to gray400,
-                "gray500" to gray500,
-                "gray600" to gray600,
-                "gray700" to gray700,
-                "gray800" to gray800,
-                "gray900" to gray900,
-            ),
-            "Action" to listOf(
-                "actionPrimary" to actionPrimary,
-                "actionPressed" to actionPressed,
-                "actionDisabled" to actionDisabled,
-                "actionAccent" to actionAccent,
-            ),
-            "Text" to listOf(
-                "textPrimary" to textPrimary,
-                "textSecondary" to textSecondary,
-                "textTertiary" to textTertiary,
-                "textDisabled" to textDisabled,
-                "textBrand" to textBrand,
-                "textInverse" to textInverse,
-            ),
-            "Background" to listOf(
-                "bgPage" to bgPage,
-                "bgDefault" to bgDefault,
-                "bgSubtle" to bgSubtle,
-                "bgMuted" to bgMuted,
-                "bgBrand" to bgBrand,
-                "bgSelected" to bgSelected,
-            ),
-            "Border" to listOf(
-                "borderSubtle" to borderSubtle,
-                "borderDefault" to borderDefault,
-                "borderStrong" to borderStrong,
-                "borderFocus" to borderFocus,
-            ),
-            "Icon" to listOf(
-                "iconDefault" to iconDefault,
-                "iconSubtle" to iconSubtle,
-                "iconBrand" to iconBrand,
-                "iconInverse" to iconInverse,
-            ),
-        )
-}
+)
 
 val defaultCardyColors = CardyColors(
 
@@ -241,24 +177,88 @@ val defaultCardyColors = CardyColors(
     bgBrand = blue900,
     bgSelected = blue300.copy(alpha = 0.15f),
 
-// Border
+    // Border
     borderSubtle = gray50,
     borderDefault = gray70,
     borderStrong = gray300,
     borderFocus = blue500,
 
-// Icon
+    // Icon
     iconDefault = gray600,
     iconSubtle = gray300,
     iconBrand = blue500,
     iconInverse = white,
 )
 
+
 @Preview(showBackground = true, heightDp = 1000)
 @Composable
 private fun CardyColorPreview() {
     CardyTheme {
-        val colorGroups = CardyTheme.colors.groupedColors
+        val colorGroups = with(CardyTheme.colors) {
+            listOf(
+                "Base" to listOf(
+                    "white" to white,
+                    "black" to black,
+                    "background" to background,
+                ),
+                "Primary" to listOf(
+                    "blue300" to blue300,
+                    "blue500" to blue500,
+                    "blue600" to blue600,
+                    "blue900" to blue900,
+                ),
+                "Neutral" to listOf(
+                    "gray10" to gray10,
+                    "gray30" to gray30,
+                    "gray50" to gray50,
+                    "gray70" to gray70,
+                    "gray100" to gray100,
+                    "gray200" to gray200,
+                    "gray300" to gray300,
+                    "gray400" to gray400,
+                    "gray500" to gray500,
+                    "gray600" to gray600,
+                    "gray700" to gray700,
+                    "gray800" to gray800,
+                    "gray900" to gray900,
+                ),
+                "Action" to listOf(
+                    "actionPrimary" to actionPrimary,
+                    "actionPressed" to actionPressed,
+                    "actionDisabled" to actionDisabled,
+                    "actionAccent" to actionAccent,
+                ),
+                "Text" to listOf(
+                    "textPrimary" to textPrimary,
+                    "textSecondary" to textSecondary,
+                    "textTertiary" to textTertiary,
+                    "textDisabled" to textDisabled,
+                    "textBrand" to textBrand,
+                    "textInverse" to textInverse,
+                ),
+                "Background" to listOf(
+                    "bgPage" to bgPage,
+                    "bgDefault" to bgDefault,
+                    "bgSubtle" to bgSubtle,
+                    "bgMuted" to bgMuted,
+                    "bgBrand" to bgBrand,
+                    "bgSelected" to bgSelected,
+                ),
+                "Border" to listOf(
+                    "borderSubtle" to borderSubtle,
+                    "borderDefault" to borderDefault,
+                    "borderStrong" to borderStrong,
+                    "borderFocus" to borderFocus,
+                ),
+                "Icon" to listOf(
+                    "iconDefault" to iconDefault,
+                    "iconSubtle" to iconSubtle,
+                    "iconBrand" to iconBrand,
+                    "iconInverse" to iconInverse,
+                ),
+            )
+        }
 
         Column(
             modifier = Modifier.padding(16.dp),
