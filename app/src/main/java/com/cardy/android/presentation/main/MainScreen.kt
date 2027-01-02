@@ -1,16 +1,20 @@
 package com.cardy.android.presentation.main
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.cardy.android.core.common.navigation.HomeKey
 import com.cardy.android.core.designsystem.theme.CardyTheme
+import com.cardy.android.core.designsystem.theme.ScreenMaxWidth
 import com.cardy.android.presentation.main.component.MainBottomBar
 
 @Composable
@@ -34,11 +38,19 @@ fun MainScreen(modifier: Modifier = Modifier) {
             )
         },
     ) { innerPadding ->
-        CardyNavDisplay(
-            backStack = backStack,
+        Box(
             modifier = Modifier
+                .fillMaxSize()
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
-        )
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            CardyNavDisplay(
+                backStack = backStack,
+                modifier = Modifier
+                    .widthIn(max = ScreenMaxWidth)
+                    .fillMaxSize(),
+            )
+        }
     }
 }
