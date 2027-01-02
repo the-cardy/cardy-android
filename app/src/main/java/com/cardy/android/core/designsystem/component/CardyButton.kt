@@ -23,13 +23,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.cardy.android.core.designsystem.theme.CardyTheme
 
-
 enum class CardyButtonSize {
-    SM, MD, LG
+    SM,
+    MD,
+    LG,
 }
 
 enum class CardyButtonColor {
-    BLUE, GRAY
+    BLUE,
+    GRAY,
 }
 
 @Composable
@@ -39,18 +41,18 @@ fun CardyButton(
     color: CardyButtonColor = CardyButtonColor.BLUE,
     text: String,
     enabled: Boolean = true,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
 
     var verticalPadding: Dp
-    var horizontalPadding: Dp   //구현 방식이 고민입니다 ㅠ SM, MD의 넓이를 어떻게 할까요? LG는 양옆에 붙이고 padding을 줄거같습니다
+    var horizontalPadding: Dp // 구현 방식이 고민입니다 ㅠ SM, MD의 넓이를 어떻게 할까요? LG는 양옆에 붙이고 padding을 줄거같습니다
     var textStyle: TextStyle
     var containerColor: Color
     var contentColor: Color
 
-    when(size) {
+    when (size) {
         CardyButtonSize.SM -> {
             verticalPadding = 12.dp
             horizontalPadding = 53.dp
@@ -68,7 +70,7 @@ fun CardyButton(
         }
     }
 
-    when(color){
+    when (color) {
         CardyButtonColor.BLUE -> {
             containerColor = when {
                 !enabled -> CardyTheme.colors.actionDisabled
@@ -99,21 +101,22 @@ fun CardyButton(
             containerColor = containerColor,
             contentColor = contentColor,
             disabledContainerColor = containerColor,
-            disabledContentColor = contentColor
+            disabledContentColor = contentColor,
         ),
         shape = RoundedCornerShape(12.dp),
         enabled = enabled,
         contentPadding = PaddingValues(0.dp),
-        onClick = onClick
+        onClick = onClick,
+        interactionSource = interactionSource,
     ) {
         Box(
             modifier = Modifier.padding(vertical = verticalPadding, horizontal = horizontalPadding),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = text,
                 style = textStyle,
-                color = contentColor
+                color = contentColor,
             )
         }
     }
@@ -129,20 +132,20 @@ private fun CardyButtonPreview() {
                     size = CardyButtonSize.SM,
                     color = CardyButtonColor.BLUE,
                     text = "btn",
-                    onClick = {}
+                    onClick = {},
                 )
                 CardyButton(
                     size = CardyButtonSize.SM,
                     color = CardyButtonColor.GRAY,
                     text = "btn",
-                    onClick = {}
+                    onClick = {},
                 )
                 CardyButton(
                     size = CardyButtonSize.SM,
                     color = CardyButtonColor.BLUE,
                     text = "btn",
                     enabled = false,
-                    onClick = {}
+                    onClick = {},
                 )
             }
             Column {
@@ -150,20 +153,20 @@ private fun CardyButtonPreview() {
                     size = CardyButtonSize.MD,
                     color = CardyButtonColor.BLUE,
                     text = "btn",
-                    onClick = {}
+                    onClick = {},
                 )
                 CardyButton(
                     size = CardyButtonSize.MD,
                     color = CardyButtonColor.GRAY,
                     text = "btn",
-                    onClick = {}
+                    onClick = {},
                 )
                 CardyButton(
                     size = CardyButtonSize.MD,
                     color = CardyButtonColor.BLUE,
                     text = "btn",
                     enabled = false,
-                    onClick = {}
+                    onClick = {},
                 )
             }
             Column {
@@ -171,20 +174,20 @@ private fun CardyButtonPreview() {
                     size = CardyButtonSize.LG,
                     color = CardyButtonColor.BLUE,
                     text = "btn",
-                    onClick = {}
+                    onClick = {},
                 )
                 CardyButton(
                     size = CardyButtonSize.LG,
                     color = CardyButtonColor.GRAY,
                     text = "btn",
-                    onClick = {}
+                    onClick = {},
                 )
                 CardyButton(
                     size = CardyButtonSize.LG,
                     color = CardyButtonColor.BLUE,
                     text = "btn",
                     enabled = false,
-                    onClick = {}
+                    onClick = {},
                 )
             }
         }
