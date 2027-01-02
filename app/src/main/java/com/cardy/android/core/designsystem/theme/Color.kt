@@ -11,7 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
@@ -62,6 +64,13 @@ private val gray600 = Color(0xFF444958)
 private val gray700 = Color(0xFF373A47)
 private val gray800 = Color(0xFF292C35)
 private val gray900 = Color(0xFF1B1D23)
+
+// gra
+private val gra50 = SolidColor(Color.White.copy(alpha = 0.8f))
+private val gra100 = Brush.verticalGradient(colors = listOf(Color(0xFFE4E5EE), Color(0xFFD5D7E7)))
+private val gra200 = Brush.verticalGradient(colors = listOf(Color(0xFFE3E4ED), Color(0xFFD7D9E8)))
+private val gra300 = Brush.verticalGradient(colors = listOf(Color(0xFFA3B2FF), Color(0xFF5D78FF)))
+private val gra400 = Brush.verticalGradient(colors = listOf(Color(0xFF899CFE), Color(0xFF3B5BFE)))
 
 @Immutable
 data class CardyColors(
@@ -114,17 +123,25 @@ data class CardyColors(
     val bgBrand: Color,
     val bgSelected: Color,
 
-// Border
+    // Border
     val borderSubtle: Color,
     val borderDefault: Color,
     val borderStrong: Color,
     val borderFocus: Color,
 
-// Icon
+    // Icon
     val iconDefault: Color,
     val iconSubtle: Color,
     val iconBrand: Color,
     val iconInverse: Color,
+
+    // gra
+    val gra50: Brush,
+    val gra100: Brush,
+    val gra200: Brush,
+    val gra300: Brush,
+    val gra400: Brush,
+
 )
 
 val defaultCardyColors = CardyColors(
@@ -188,8 +205,15 @@ val defaultCardyColors = CardyColors(
     iconSubtle = gray300,
     iconBrand = blue500,
     iconInverse = white,
-)
 
+    // gra
+    gra50 = gra50,
+    gra100 = gra100,
+    gra200 = gra200,
+    gra300 = gra300,
+    gra400 = gra400,
+
+)
 
 @Preview(showBackground = true, heightDp = 1000)
 @Composable
@@ -260,6 +284,16 @@ private fun CardyColorPreview() {
             )
         }
 
+        val allGradients = with(CardyTheme.colors) {
+            listOf(
+                "gra50" to gra50,
+                "gra100" to gra100,
+                "gra200" to gra200,
+                "gra300" to gra300,
+                "gra400" to gra400,
+            )
+        }
+
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -282,6 +316,25 @@ private fun CardyColorPreview() {
                                 .background(color),
                         )
                     }
+                }
+            }
+
+            Text(
+                text = "gra",
+                style = CardyTheme.typography.title4,
+            )
+
+            FlowRow(
+                maxItemsInEachRow = 6,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                allGradients.forEach { (_, brush) ->
+                    Box(
+                        modifier = Modifier
+                            .size(50.dp)
+                            .background(brush),
+                    )
                 }
             }
         }
