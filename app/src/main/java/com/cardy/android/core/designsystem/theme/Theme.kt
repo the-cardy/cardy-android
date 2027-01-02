@@ -1,58 +1,45 @@
 package com.cardy.android.core.designsystem.theme
 
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80,
-)
+val LocalCardyColorProvider = staticCompositionLocalOf {
+    defaultCardyColors
+}
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40,
-)
-
-val LocalCardyColors = staticCompositionLocalOf { defaultCardyColors }
-val LocalCardyTypography = staticCompositionLocalOf<CardyTypography> { error("No Typography Provide") }
+val LocalCardyTypographyProvider = staticCompositionLocalOf {
+    defaultCardyTypography
+}
 
 @Composable
 fun CardyTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    color: CardyColors = defaultCardyColors,
+    colors: CardyColors = defaultCardyColors,
     typography: CardyTypography = defaultCardyTypography,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    val view = LocalView.current
+    val activity = LocalActivity.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            activity?.window?.let { window ->
+                WindowCompat.getInsetsController(window, view)
+                    .isAppearanceLightStatusBars = true
+            }
         }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
     }
 
     CompositionLocalProvider(
-        LocalCardyColors provides color,
-        LocalCardyTypography provides typography,
+        LocalCardyColorProvider provides colors,
+        LocalCardyTypographyProvider provides typography,
     ) {
         MaterialTheme(
-            colorScheme = colorScheme,
-            typography = Typography,
             content = content,
         )
     }
@@ -61,8 +48,10 @@ fun CardyTheme(
 object CardyTheme {
     val colors: CardyColors
         @Composable
-        get() = LocalCardyColors.current
+        @ReadOnlyComposable
+        get() = LocalCardyColorProvider.current
     val typography: CardyTypography
         @Composable
-        get() = LocalCardyTypography.current
+        @ReadOnlyComposable
+        get() = LocalCardyTypographyProvider.current
 }

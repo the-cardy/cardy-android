@@ -123,7 +123,6 @@ data class CardyTypography(
 }
 
 val defaultCardyTypography: CardyTypography
-    @Composable
     get() {
         val baseStyle =
             TextStyle(fontFamily = Pretendard, color = defaultCardyColors.textPrimary, letterSpacing = (-0.02).em)
