@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.cardy.android.core.common.navigation.HomeKey
-import com.cardy.android.core.designsystem.theme.White
+import com.cardy.android.core.designsystem.theme.CardyTheme
 import com.cardy.android.presentation.main.component.MainBottomBar
 
 @Composable
@@ -25,7 +25,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = White,
+        containerColor = CardyTheme.colors.white,
         contentWindowInsets = WindowInsets.safeDrawing,
         bottomBar = {
             MainBottomBar(
