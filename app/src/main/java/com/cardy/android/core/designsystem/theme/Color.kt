@@ -215,7 +215,7 @@ val defaultCardyColors = CardyColors(
 
 )
 
-@Preview(showBackground = true, heightDp = 1000)
+@Preview(showBackground = true, heightDp = 1200)
 @Composable
 private fun CardyColorPreview() {
     CardyTheme {
